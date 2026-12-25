@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Habit tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://sheets.googleapis.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#741b35">
@@ -12,17 +12,56 @@
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" type="image/png" href="icon-192.png?v=2">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<main>
-  <h1>Sign-in test</h1>
-  <p>This page only checks that Google sign-in works here. It doesn't read or change any file.</p>
-  <p id="status" role="status">Not connected</p>
-  <button id="connect" type="button">Connect to Google</button>
-  <button id="reconnect" type="button">Reconnect without asking</button>
-  <p id="mode"></p>
+<header>
+  <div class="wrap">
+    <div class="daybar">
+      <button id="prev" type="button" aria-label="Previous day">‹</button>
+      <h1 id="title" aria-live="polite">Habit tracker</h1>
+      <button id="next" type="button" aria-label="Next day">›</button>
+    </div>
+    <div class="week" id="week" role="group" aria-label="Days of this week"></div>
+    <div class="jump">
+      <button id="back-week" type="button">Previous week</button>
+      <button id="today" type="button">Today</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="notice" role="status">
+    <p id="notice-text">Starting…</p>
+    <button id="retry" type="button" hidden></button>
+  </div>
+  <fieldset id="form" hidden>
+    <h2>Habits</h2>
+    <div class="habits" id="habits"></div>
+    <h2>Mood</h2>
+    <div class="moods" id="moods" role="group" aria-label="Mood from 1 to 10"></div>
+    <h2>Numbers</h2>
+    <div class="numbers">
+      <div class="field"><label for="sleep">Hours slept</label><input id="sleep" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="weight">Weight</label><input id="weight" inputmode="decimal" autocomplete="off" placeholder="?"><p>Leave empty to save “?”</p></div>
+      <div class="field"><label for="eaten">Kcal eaten</label><input id="eaten" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="burned">Kcal burned</label><input id="burned" inputmode="numeric" autocomplete="off"><p id="net"></p></div>
+    </div>
+  </fieldset>
+  <div class="device">
+    <button id="change-sheet" type="button">Change sheet</button>
+    <button id="forget" type="button">Forget this device</button>
+  </div>
 </main>
-<script src="app.js"></script>
+
+<footer id="bar" hidden>
+  <div class="wrap">
+    <p id="status" role="status"></p>
+    <button id="undo" type="button">Undo</button>
+    <button id="save" type="button">Save day</button>
+  </div>
+</footer>
+
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
